@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, exportAll, importAll, settings } from '../db';
 import { calcFeature } from '../features';
@@ -91,17 +91,47 @@ function CopyCode({ code }: { code: string }) {
 }
 
 function TeamEditor({ team, onDone }: { team: Team; onDone: () => void }) {
-  const [t, setT] = useState<Team>(structuredClone(team));
+  const [t, setTState] = useState<Team>(structuredClone(team));
   const [open, setOpen] = useState<number | null>(null);
+  const [saved, setSaved] = useState(true);
+  // 入力するたびに自動保存する（戻る・タブ切替でも消えないように）
+  const latest = useRef(t);
+  const timer = useRef<number | undefined>(undefined);
+  const persist = async () => {
+    clearTimeout(timer.current);
+    const cur = latest.current;
+    if (cur.id) await db.teams.put(cur);
+    else {
+      const id = (await db.teams.add({ ...cur, groupId: 0 })) as number;
+      await db.teams.update(id, { groupId: id });
+      latest.current = { ...cur, id, groupId: id };
+      setTState(latest.current);
+    }
+    setSaved(true);
+  };
+  const setT = (nt: Team) => {
+    latest.current = { ...nt, id: latest.current.id, groupId: latest.current.groupId };
+    setTState(latest.current);
+    setSaved(false);
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(persist, 400);
+  };
+  useEffect(
+    () => () => {
+      // 画面を離れるときに未保存分を書き込む
+      if (timer.current !== undefined) {
+        clearTimeout(timer.current);
+        void persist();
+      }
+    },
+    [], // eslint-disable-line
+  );
   const setMember = (i: number, m: Member) =>
     setT({ ...t, members: t.members.map((x, j) => (j === i ? m : x)) });
 
   const save = async () => {
-    if (t.id) await db.teams.put(t);
-    else {
-      const id = await db.teams.add({ ...t, groupId: 0 });
-      await db.teams.update(id, { groupId: id });
-    }
+    await persist();
+    timer.current = undefined;
     onDone();
   };
   const saveAsVersion = async () => {
@@ -123,8 +153,11 @@ function TeamEditor({ team, onDone }: { team: Team; onDone: () => void }) {
   return (
     <div className="screen">
       <div className="row between">
-        <button onClick={onDone}>← 戻る</button>
-        <span className="muted">{t.id ? `v${t.version}` : '新規'}</span>
+        <button onClick={save}>← 戻る</button>
+        <span className="muted small">
+          {t.id ? `v${t.version}・` : ''}
+          {saved ? '自動保存済み' : '保存中…'}
+        </span>
       </div>
       <label className="field">
         構築名
@@ -155,7 +188,7 @@ function TeamEditor({ team, onDone }: { team: Team; onDone: () => void }) {
         <textarea value={t.memo} onChange={(e) => setT({ ...t, memo: e.target.value })} rows={3} />
       </label>
       <button className="btn primary wide" onClick={save}>
-        保存
+        完了
       </button>
       {t.id && (
         <button className="btn wide" onClick={saveAsVersion}>
