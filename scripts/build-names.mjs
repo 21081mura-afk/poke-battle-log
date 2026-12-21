@@ -109,7 +109,10 @@ const named = (list, map) =>
 const out = {
   note: 'チャンピオンズ登場分の名前対応表のみ。出典: PokeAPI（日本語名）、@smogon/calc（登場リスト）',
   species,
-  moves: named(union(gen.moves, gen9.moves), movesJa).filter((m) => m.en !== '(No Move)'),
+  // 技は色分け用にタイプだけ持つ
+  moves: union(gen.moves, gen9.moves)
+    .map((x) => ({ en: x.name, ja: movesJa.get(toID(x.name)) ?? x.name, type: x.type }))
+    .filter((m) => m.en !== '(No Move)'),
   items: named(union(gen.items, gen9.items), itemsJa),
   abilities: named(union(gen.abilities, gen9.abilities), abilitiesJa).filter((a) => a.en !== '(No Ability)'),
   natures: named(gen.natures, naturesJa),

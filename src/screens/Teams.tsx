@@ -12,6 +12,7 @@ import {
   jaSpecies,
   moveList,
   natureList,
+  typeClass,
 } from '../names';
 import { NamePicker, Section, SpeciesPicker, Sprite } from '../ui';
 import { emptyMember, type Member, type StatKey, type Team } from '../types';
@@ -230,6 +231,7 @@ function MemberEditor({ m, onChange }: { m: Member; onChange: (m: Member) => voi
             list={moveList}
             value={m.moves[i] ?? ''}
             display={jaMove}
+            itemClass={typeClass}
             placeholder={`技${i + 1}`}
             onChange={(mv) => {
               const moves = [...m.moves];

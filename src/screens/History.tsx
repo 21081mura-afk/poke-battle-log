@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, getOpp, settings } from '../db';
 import { calcFeature } from '../features';
-import { jaMove, jaSpecies, speciesList } from '../names';
+import { jaMove, jaSpecies, speciesList, typeClass } from '../names';
 import { IconRow, NamePicker, Section, Seg, Sprite } from '../ui';
 import { actionLabel, TurnLog } from './Record';
 import { QUADRANT_LABEL, quadrant } from '../logic';
@@ -149,7 +149,7 @@ function BranchEditor({
         </div>
         <div className="act-grid">
           {(me?.moves ?? []).filter(Boolean).map((mv) => (
-            <button key={mv} className={`act ${alt?.kind === 'move' && alt.name === mv ? 'on' : ''}`} onClick={() => setAlt({ kind: 'move', name: mv })}>
+            <button key={mv} className={`act typed ${typeClass(mv)} ${alt?.kind === 'move' && alt.name === mv ? 'on' : ''}`} onClick={() => setAlt({ kind: 'move', name: mv })}>
               {jaMove(mv)}
             </button>
           ))}

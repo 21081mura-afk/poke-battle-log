@@ -38,6 +38,7 @@ export function NamePicker({
   placeholder = '選択',
   suggestions = [],
   className = '',
+  itemClass,
 }: {
   list: NameEntry[];
   value: string;
@@ -46,11 +47,12 @@ export function NamePicker({
   placeholder?: string;
   suggestions?: string[];
   className?: string;
+  itemClass?: (en: string) => string;
 }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button className={`picker ${value ? '' : 'empty'} ${className}`} onClick={() => setOpen(true)}>
+      <button className={`picker ${value ? '' : 'empty'} ${className} ${value && itemClass ? `typed ${itemClass(value)}` : ''}`} onClick={() => setOpen(true)}>
         {value ? display(value) : placeholder}
       </button>
       {open && (
@@ -58,6 +60,7 @@ export function NamePicker({
           list={list}
           display={display}
           suggestions={suggestions}
+          itemClass={itemClass}
           onPick={(v) => {
             onChange(v);
             setOpen(false);
@@ -79,6 +82,7 @@ export function SearchModal({
   onClear,
   withSprite = false,
   title,
+  itemClass,
 }: {
   list: NameEntry[];
   display: (en: string) => string;
@@ -88,6 +92,7 @@ export function SearchModal({
   onClear?: () => void;
   withSprite?: boolean;
   title?: string;
+  itemClass?: (en: string) => string;
 }) {
   const [q, setQ] = useState('');
   const ref = useRef<HTMLInputElement>(null);
@@ -112,7 +117,7 @@ export function SearchModal({
       )}
       <div className="modal-list">
         {results.map((en) => (
-          <button key={en} className="modal-item" onClick={() => onPick(en)}>
+          <button key={en} className={`modal-item ${itemClass ? `typed ${itemClass(en)}` : ''}`} onClick={() => onPick(en)}>
             {withSprite && <Sprite species={en} size={0.5} />}
             {display(en)}
           </button>

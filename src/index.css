@@ -125,3 +125,12 @@ main { padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-
 .branch-calc { font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
 .hints { margin: 0; padding-left: 18px; font-size: 13px; }
 .over { color: var(--lose); }
+/* 技のタイプ色（左の帯と薄い背景） */
+.typed { border-left: 6px solid var(--tc, var(--line)); background: color-mix(in srgb, var(--tc, transparent) 16%, var(--card)); }
+.modal-item.typed { background: none; }
+.act.typed.on { background: var(--accent); }
+.t-Normal { --tc: #a8a878; } .t-Fire { --tc: #f08030; } .t-Water { --tc: #6890f0; } .t-Electric { --tc: #f8d030; }
+.t-Grass { --tc: #78c850; } .t-Ice { --tc: #98d8d8; } .t-Fighting { --tc: #c03028; } .t-Poison { --tc: #a040a0; }
+.t-Ground { --tc: #e0c068; } .t-Flying { --tc: #a890f0; } .t-Psychic { --tc: #f85888; } .t-Bug { --tc: #a8b820; }
+.t-Rock { --tc: #b8a038; } .t-Ghost { --tc: #705898; } .t-Dragon { --tc: #7038f8; } .t-Dark { --tc: #705848; }
+.t-Steel { --tc: #b8b8d0; } .t-Fairy { --tc: #ee99ac; }

@@ -11,7 +11,10 @@ export interface SpeciesEntry extends NameEntry {
 }
 
 export const speciesList: SpeciesEntry[] = data.species;
-export const moveList: NameEntry[] = data.moves;
+export const moveList: (NameEntry & { type?: string })[] = data.moves;
+const moveType = new Map(moveList.map((m) => [m.en, m.type]));
+// 技のタイプ（色分け用）。CSSの .t-Fire などに対応
+export const typeClass = (move: string) => (moveType.get(move) ? `t-${moveType.get(move)}` : '');
 export const itemList: NameEntry[] = data.items;
 export const abilityList: NameEntry[] = data.abilities;
 export const natureList: NameEntry[] = data.natures;

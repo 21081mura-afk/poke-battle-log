@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { addOppMove, db, getOpp, saveOpp, settings } from '../db';
 import { calcFeature } from '../features';
-import { jaMove, jaSpecies, moveList } from '../names';
+import { jaMove, jaSpecies, moveList, typeClass } from '../names';
 import {
   Chips,
   IconRow,
@@ -253,7 +253,7 @@ function Battle({ match }: { match: Match }) {
           {(me?.moves ?? []).filter(Boolean).map((mv) => (
             <ActBtn
               key={mv}
-              {...actBtn('me', { kind: 'move', name: mv }, jaMove(mv))}
+              {...actBtn('me', { kind: 'move', name: mv }, jaMove(mv), `typed ${typeClass(mv)}`)}
               onPick={(a) => setD({ ...d, my: a })}
               onLong={calcOn && oppInfo ? () => setCalcFor({ side: 'me', move: mv }) : undefined}
             />
@@ -267,7 +267,7 @@ function Battle({ match }: { match: Match }) {
           {(oppInfo?.moves ?? []).map((mv) => (
             <ActBtn
               key={mv}
-              {...actBtn('opp', { kind: 'move', name: mv }, jaMove(mv))}
+              {...actBtn('opp', { kind: 'move', name: mv }, jaMove(mv), `typed ${typeClass(mv)}`)}
               onPick={(a) => setD({ ...d, opp: a })}
               onLong={calcOn && me ? () => setCalcFor({ side: 'opp', move: mv }) : undefined}
             />
@@ -316,6 +316,7 @@ function Battle({ match }: { match: Match }) {
         <SearchModal
           list={moveList}
           display={jaMove}
+          itemClass={typeClass}
           title={`${jaSpecies(oppActive)} の技を検索`}
           onClose={() => setAddMove(false)}
           onPick={async (mv) => {
