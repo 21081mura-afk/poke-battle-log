@@ -21,12 +21,23 @@
 必要なもの: Git、Node.js 22 以上、VS Code（Claude Code 拡張）
 
 ```bash
+# 1. 作業用フォルダを作って移動（場所は好みで）
+mkdir -p ~/dev            # Windows(PowerShell) は: mkdir $HOME\dev
+cd ~/dev                  # Windows(PowerShell) は: cd $HOME\dev
+
+# 2. GitHub からコードを取ってくる（poke-battle-log フォルダができる）
 git clone https://github.com/21081mura-afk/poke-battle-log.git
 cd poke-battle-log
-code .          # VS Code で開く
+
+# 3. VS Code で開く
+code .
+
+# 4. VS Code のターミナルで
 npm install
 npm run dev     # http://localhost:5173/poke-battle-log/ で確認
 ```
+
+`code` が使えないときは、VS Code のコマンドパレット（Mac: ⌘⇧P / Win: Ctrl+Shift+P）で「Shell Command: Install 'code' command in PATH」を実行するか、VS Code の「フォルダーを開く」で poke-battle-log を開きます。
 
 - スマホから同じWi-Fiで確認したいとき: `npm run dev -- --host` で表示される `Network:` のURLを開く
 - 変更したら `git add` → `git commit` → `git push`。main に push すると GitHub Actions が自動でビルドし、GitHub Pages に公開されます
