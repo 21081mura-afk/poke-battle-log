@@ -286,6 +286,11 @@ function MemberEditor({ m, onChange }: { m: Member; onChange: (m: Member) => voi
 
 function SettingsBox() {
   const [calcOn, setCalcOn] = useState(settings.calcEnabled);
+  const counts = useLiveQuery(async () => ({ teams: await db.teams.count(), matches: await db.matches.count() }), []);
+  const [persisted, setPersisted] = useState<boolean | null>(null);
+  useEffect(() => {
+    navigator.storage?.persisted?.().then(setPersisted).catch(() => setPersisted(null));
+  }, []);
   return (
     <Section title="設定・バックアップ">
       {calcFeature && (
@@ -302,7 +307,11 @@ function SettingsBox() {
         </label>
       )}
       <div className="muted small">
-        記録はこの端末のブラウザ内だけに保存されます。機種変更やブラウザのデータ削除に備えて、ときどき書き出してください。
+        保存状況：構築 {counts?.teams ?? '-'} 件・試合 {counts?.matches ?? '-'} 件／保存領域の保護{' '}
+        {persisted === null ? '不明' : persisted ? 'あり' : 'なし'}
+      </div>
+      <div className="muted small">
+        記録はこの端末のブラウザ内だけに保存されます。プライベートブラウズでは閉じると消えます。Safariとホーム画面のアプリは保存場所が別です。機種変更やブラウザのデータ削除に備えて、ときどき書き出してください。
       </div>
       <div className="row">
         <button
