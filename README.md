@@ -20,6 +20,19 @@
 
 必要なもの: Git、Node.js 22 以上、VS Code（Claude Code 拡張）
 
+### 0. Node.js を入れる（最初の1回だけ）
+
+`npm` が「認識されません」と出るときは Node.js が入っていません。
+
+1. https://nodejs.org/ja から **LTS** 版をダウンロードしてインストール（Windows は .msi、設定はすべて既定のままでOK）
+2. **VS Code とターミナルをいったん全部閉じて開き直す**（開き直さないと npm が見つからないままです）
+3. `node -v` と `npm -v` でバージョンが表示されれば完了
+
+Windows の PowerShell で `npm` 実行時に「スクリプトの実行が無効」と出たら、`npm.cmd install` のように `npm.cmd` を使うか、
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` を一度実行します。
+
+### 1〜4. フォルダ作成から起動まで
+
 ```bash
 # 1. 作業用フォルダを作って移動（場所は好みで）
 mkdir -p ~/dev            # Windows(PowerShell) は: mkdir $HOME\dev
