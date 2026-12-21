@@ -27,7 +27,19 @@ export const jaSpecies = (en: string) => speciesMap.get(en)?.ja ?? en;
 export const jaMove = (en: string) => moveMap.get(en) ?? en;
 export const jaItem = (en: string) => itemMap.get(en) ?? en;
 export const jaAbility = (en: string) => abilityMap.get(en) ?? en;
-export const jaNature = (en: string) => natureMap.get(en) ?? en;
+// 性格の上昇・下降（A=攻撃 B=防御 C=特攻 D=特防 S=素早さ）
+const NATURE_MOD: Record<string, [string, string]> = {
+  Lonely: ['A', 'B'], Brave: ['A', 'S'], Adamant: ['A', 'C'], Naughty: ['A', 'D'],
+  Bold: ['B', 'A'], Relaxed: ['B', 'S'], Impish: ['B', 'C'], Lax: ['B', 'D'],
+  Timid: ['S', 'A'], Hasty: ['S', 'B'], Jolly: ['S', 'C'], Naive: ['S', 'D'],
+  Modest: ['C', 'A'], Mild: ['C', 'B'], Quiet: ['C', 'S'], Rash: ['C', 'D'],
+  Calm: ['D', 'A'], Gentle: ['D', 'B'], Sassy: ['D', 'S'], Careful: ['D', 'C'],
+};
+export const jaNature = (en: string) => {
+  const name = natureMap.get(en) ?? en;
+  const mod = NATURE_MOD[en];
+  return mod ? `${name}（${mod[0]}↑${mod[1]}↓）` : `${name}（補正なし）`;
+};
 export const speciesEntry = (en: string) => speciesMap.get(en);
 
 // ひらがな・カタカナを区別せずに検索する

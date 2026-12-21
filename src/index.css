@@ -124,3 +124,4 @@ main { padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-
 .matchup .take { color: var(--lose); }
 .branch-calc { font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
 .hints { margin: 0; padding-left: 18px; font-size: 13px; }
+.over { color: var(--lose); }

@@ -16,6 +16,9 @@ import {
 import { NamePicker, Section, SpeciesPicker, Sprite } from '../ui';
 import { emptyMember, type Member, type StatKey, type Team } from '../types';
 
+const SP_TOTAL = 66;
+const SP_MAX = 32;
+
 const STATS: { k: StatKey; label: string }[] = [
   { k: 'hp', label: 'H' },
   { k: 'atk', label: 'A' },
@@ -197,7 +200,9 @@ function MemberEditor({ m, onChange }: { m: Member; onChange: (m: Member) => voi
           />
         </div>
       </div>
-      <div className="muted small">能力ポイント（合計 {total}）</div>
+      <div className={`small ${total > SP_TOTAL ? 'over' : 'muted'}`}>
+        能力ポイント 合計 {total} / {SP_TOTAL}（1つの能力は最大 {SP_MAX}）
+      </div>
       <div className="sp-grid">
         {STATS.map(({ k, label }) => (
           <label key={k}>
@@ -206,9 +211,14 @@ function MemberEditor({ m, onChange }: { m: Member; onChange: (m: Member) => voi
               type="number"
               inputMode="numeric"
               min={0}
-              max={32}
+              max={SP_MAX}
               value={m.sp[k] || ''}
-              onChange={(e) => onChange({ ...m, sp: { ...m.sp, [k]: Number(e.target.value) || 0 } })}
+              onChange={(e) => {
+                // 1つは最大32、合計は最大66。超える分は入る上限までに丸める
+                const rest = SP_TOTAL - (total - m.sp[k]);
+                const v = Math.max(0, Math.min(Number(e.target.value) || 0, SP_MAX, rest));
+                onChange({ ...m, sp: { ...m.sp, [k]: v } });
+              }}
             />
           </label>
         ))}
