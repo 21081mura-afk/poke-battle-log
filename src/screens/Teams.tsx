@@ -173,11 +173,11 @@ function MemberEditor({ m, onChange }: { m: Member; onChange: (m: Member) => voi
     <div className="member-body">
       <SpeciesPicker value={m.species} onChange={(species) => onChange({ ...m, species })} />
       <div className="grid2">
-        <label>
+        <div className="lbl">
           持ち物
           <NamePicker list={itemList} value={m.item} display={jaItem} onChange={(item) => onChange({ ...m, item })} />
-        </label>
-        <label>
+        </div>
+        <div className="lbl">
           特性
           <NamePicker
             list={abilityList}
@@ -185,8 +185,8 @@ function MemberEditor({ m, onChange }: { m: Member; onChange: (m: Member) => voi
             display={jaAbility}
             onChange={(ability) => onChange({ ...m, ability })}
           />
-        </label>
-        <label>
+        </div>
+        <div className="lbl">
           性格
           <NamePicker
             list={natureList}
@@ -195,7 +195,7 @@ function MemberEditor({ m, onChange }: { m: Member; onChange: (m: Member) => voi
             suggestions={natureList.map((n) => n.en)}
             onChange={(nature) => onChange({ ...m, nature })}
           />
-        </label>
+        </div>
       </div>
       <div className="muted small">能力ポイント（合計 {total}）</div>
       <div className="sp-grid">

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { search, speciesEntry, speciesList, spriteUrl, jaSpecies, type NameEntry } from './names';
 
 // ドット絵。整数倍で拡大し、ぼかさずに表示する。新メガなどで絵がない場合は元の姿で代用。
@@ -92,7 +93,8 @@ export function SearchModal({
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => ref.current?.focus(), []);
   const results = q ? search(list, q).map((x) => x.en) : suggestions;
-  return (
+  // body直下に出す（<label>の中に置かれてもタップが親に伝わらないように）
+  return createPortal(
     <div className="modal">
       <div className="modal-head">
         <input
@@ -117,7 +119,8 @@ export function SearchModal({
         ))}
         {!q && !suggestions.length && <div className="muted pad">名前を入力してください</div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
