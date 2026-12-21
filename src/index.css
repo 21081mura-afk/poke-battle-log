@@ -15,7 +15,7 @@ input, select, textarea { width: 100%; background: #12151d; border: 1px solid va
 input[type=checkbox], input[type=range] { width: auto; }
 input[type=range] { width: 100%; }
 .app { min-height: 100dvh; }
-main { padding: 12px 12px calc(84px + env(safe-area-inset-bottom)); max-width: 720px; margin: 0 auto; }
+main { padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); max-width: 720px; margin: 0 auto; }
 .tabbar { position: fixed; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: #141821; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 10; }
 .tabbar button { border: 0; border-radius: 0; background: none; padding: 16px 0; color: var(--muted); font-weight: 600; }
 .tabbar button.on { color: var(--accent); }
@@ -73,7 +73,7 @@ main { padding: 12px 12px calc(84px + env(safe-area-inset-bottom)); max-width: 7
 .sp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
 .sp-grid input { padding: 8px 4px; text-align: center; font-size: 16px; }
 .modal { position: fixed; inset: 0; background: var(--bg); z-index: 50; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); }
-.modal-head { display: flex; gap: 8px; padding: 10px; align-items: center; border-bottom: 1px solid var(--line); }
+.modal-head { display: flex; gap: 8px; padding: 10px calc(10px + env(safe-area-inset-right)) 10px calc(10px + env(safe-area-inset-left)); align-items: center; border-bottom: 1px solid var(--line); }
 .modal-head input { font-size: 16px; }
 .modal-list { overflow-y: auto; flex: 1; padding-bottom: env(safe-area-inset-bottom); }
 .modal-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; padding: 10px 14px; font-size: 16px; }
