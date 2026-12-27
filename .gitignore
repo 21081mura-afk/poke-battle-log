@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# 動作確認で撮った画面
+.verify
+.claude/skills/verify/tmp-*.mjs
